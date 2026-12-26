@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Learning resources</title>
+<meta name="claude:search" content="A personal library of computer science learning resources, drawn as objects on a shelf: books in stacks, videos as VHS tapes, articles on striped printer paper and repos as floppy disks. Visitors search it, open a book for details, or ask a rubber duck for a random pick. Cobalt wall, plywood shelf. Also known as a bookshelf site, reading list or awesome list.">
+<meta name="description" content="Books, videos, reading and repos for learning how computers and large systems work.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%232746c7'/%3E%3Crect x='6' y='7' width='18' height='5' fill='%23ffcb2e'/%3E%3Crect x='8' y='13' width='18' height='5' fill='%23ff9fb8'/%3E%3Crect x='5' y='19' width='22' height='6' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&family=Barlow+Condensed:wght@600;700&family=Libre+Caslon+Text:wght@400;700&display=swap">
+<style>
+:root{color-scheme:light dark;--wall:light-dark(#2746c7,#142463);--deep:light-dark(#1c3399,#0d1846);--ply:light-dark(#efd3a0,#b8955c);--ply2:light-dark(#c79c5e,#7d5f33);--pink:light-dark(#ffb3c4,#54243b);--sun:light-dark(#ffcb2e,#5e4600);--ink:#17161c;--fg:light-dark(#17161c,#fdf6ea);--paper:light-dark(#fff,#1b2138);--bar:light-dark(#dcebfb,#252e4d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--wall);color:#fff;font:17px/1.5 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,p,ul{margin:0;padding:0}ul{list-style:none}
+h2{font-size:clamp(30px,4vw,44px);line-height:1.05;font-weight:800;letter-spacing:-.02em}
+a{color:inherit}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid #ffcb2e;outline-offset:3px}
+.in{max-width:1240px;margin:auto;padding-inline:max(16px,3vw)}
+.band{padding-block:clamp(48px,6vw,84px)}
+.band header{display:flex;flex-wrap:wrap;gap:8px 32px;align-items:baseline;justify-content:space-between;margin-bottom:32px}
+.band header p{max-width:46ch}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:0 24px;padding-block:14px}
+.top b{font-weight:800;font-size:19px;margin-right:auto}
+.top a{text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+.top a:hover{text-decoration:underline;text-underline-offset:5px}
+.top nav{display:flex;gap:22px}
+#books{isolation:isolate;position:relative;overflow-x:clip}
+.shelf{display:grid;grid-template-columns:repeat(4,1fr) 1.16fr;grid-template-rows:auto 1fr}
+.hero{grid-area:1/1/2/5;padding:clamp(20px,3vw,44px) 40px 40px 0}
+h1{font-size:clamp(36px,5vw,60px);line-height:1.02;font-weight:800;letter-spacing:-.03em;max-width:15ch;text-wrap:balance}
+.hero p{margin-top:16px;max-width:44ch;font-size:18px}
+.find{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:22px}
+.find input{width:min(340px,100%);height:50px;padding:0 18px;border:0;border-radius:4px;background:#fff;color:#17161c;font-size:17px}
+.find input::placeholder{color:#5b5a66}
+.pile{display:flex;flex-direction:column;justify-content:flex-end}
+.pile:nth-of-type(n){grid-row:2}
+.pile.tall{grid-area:1/5/3/6}
+.pile ul{padding:0 9px}
+.plank{position:relative;padding:15px 9px 40px;color:#17161c;font-weight:700;font-size:16px;line-height:1.2}
+.plank::before{content:"";position:absolute;z-index:-1;inset:0 -100vw;background:linear-gradient(var(--ply) 0 38px,var(--ply2) 38px 41px,var(--ply) 41px 46px,var(--ply2) 46px 49px,var(--deep) 49px 58px,transparent 58px)}
+.bk{display:flex;align-items:center;justify-content:space-between;gap:8px;position:relative;width:var(--w,96%);height:var(--h,40px);margin-left:var(--x,0);padding:0 20px;border:0;border-radius:3px 2px 2px 3px;cursor:pointer;text-align:left;line-height:1.08;color:var(--t);
+background:linear-gradient(rgba(255,255,255,.28),transparent 22%,transparent 72%,rgba(0,0,0,.24)),linear-gradient(90deg,transparent 9px,var(--b) 9px 12px,transparent 12px calc(100% - 12px),var(--b) calc(100% - 12px) calc(100% - 9px),transparent 0),var(--c);
+box-shadow:0 1px 0 rgba(0,0,0,.45);transition:transform .22s cubic-bezier(.2,.8,.3,1.2)}
+.bk:hover,.bk:focus-visible{transform:translateX(-16px);z-index:2}
+.bk span{font-size:var(--s,17px)}.bk small{font-size:13px;flex:none;font-weight:500}
+.f0{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700}
+.f1{font-family:"Libre Caslon Text",Georgia,serif;font-weight:700}
+.f2{font-weight:800;letter-spacing:-.01em}
+.bk i{position:absolute;right:-19px;top:50%;translate:0 -50%;font:700 13px/20px "Schibsted Grotesk",sans-serif;background:#c8f06a;color:#17161c;padding:0 5px;border-radius:0 3px 3px 0}
+.duck{display:flex;align-items:flex-end;gap:4px;background:none;border:0;padding:0 0 0 14px;margin-bottom:-3px;cursor:pointer;text-align:left}
+.duck svg{width:92px;flex:none;transition:transform .2s;transform-origin:50% 100%}
+.duck:hover svg{transform:rotate(-7deg)}
+.duck span{background:#fff;color:#17161c;font-weight:700;font-size:15px;line-height:1.2;padding:9px 12px;border-radius:12px 12px 12px 2px;margin-bottom:46px}
+.mug{width:92px;margin:0 0 -2px 60px;display:block}
+@media(max-width:1020px){
+.shelf{grid-template-columns:repeat(6,1fr);grid-template-rows:none}
+.hero{grid-area:auto/1/auto/7;padding-right:0}
+.pile:nth-of-type(n){grid-area:auto/span 2}.pile:nth-of-type(n+4){grid-column:span 3}
+.pile{padding-top:26px}
+.bk{padding:0 17px}
+}
+@media(max-width:620px){
+.top nav{order:3;width:100%;justify-content:space-between;gap:10px}
+.pile:nth-of-type(n){grid-column:1/-1}.pile{padding-top:30px}.pile ul{padding-right:20px}
+}
+</style>
+<div class="in top">
+  <b>Learning resources</b>
+  <nav aria-label="Sections"><a href="#books">Books</a><a href="#videos">Videos</a><a href="#reading">Reading</a><a href="#repos">Repos</a></nav>
+  <a href="https://github.com/aditya577/learning-resources">GitHub</a>
+</div>
+
+<main>
+<section id="books" aria-label="Books">
+  <div class="in shelf">
+    <div class="hero">
+      <h1>Everything I use to learn how computers work</h1>
+      <p>Books, videos, reading and repos, from logic gates to distributed systems. Pull something off the pile.</p>
+      <div class="find">
+        <input id="q" type="search" placeholder="Search, e.g. kafka or compilers" aria-label="Search all resources" autocomplete="off">
+        <span id="count" role="status"></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+#videos{background:var(--pink);color:var(--fg)}
+.tapes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:22px}
+.tape{display:flex;flex-direction:column;height:100%;min-height:172px;padding:10px 12px 12px;border-radius:7px;background:linear-gradient(#35333d,#1d1b22 12%,#17161c);color:#17161c;text-decoration:none;box-shadow:0 7px 0 rgba(0,0,0,.25);transition:transform .18s}
+.tape:hover{transform:translateY(-6px)}
+.tape div{flex:1;background:linear-gradient(var(--c) 0 9px,#fffdf5 9px);border-radius:3px;padding:19px 13px 9px;font-weight:700;line-height:1.2}
+.tape small{display:block;font-weight:500;font-size:14px;margin-top:5px;color:#4c4a55}
+.tape svg{display:block;width:74%;margin:10px auto 0}
+</style>
+<section id="videos" class="band"><div class="in">
+  <header><h2>Videos to watch</h2><p>Full courses mostly, so pick one and stay with it.</p></header>
+  <ul class="tapes" id="vl"></ul>
+</div></section>
+
+<style>
+.sheet{position:relative;background:var(--paper);color:var(--fg);padding:26px clamp(38px,6vw,76px) 34px;border-radius:2px}
+.sheet::before,.sheet::after{content:"";position:absolute;inset-block:0;width:28px;background:radial-gradient(circle at 50% 50%,var(--wall) 5px,transparent 5.6px) 0 0/28px 28px;border-right:1px dashed color-mix(in srgb,var(--fg) 30%,transparent)}
+.sheet::before{left:0}.sheet::after{right:0;border:0;border-left:1px dashed color-mix(in srgb,var(--fg) 30%,transparent)}
+.sheet h3{font-size:22px;line-height:1.2;margin:30px 0 8px}.sheet div:first-child h3{margin-top:4px}
+.sheet a{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) 190px;gap:4px 22px;padding:11px 12px;text-decoration:none;line-height:1.35}
+.sheet li:nth-child(odd){background:var(--bar)}
+.sheet a b{font-weight:700}.sheet a:hover b{text-decoration:underline;text-underline-offset:4px}
+.sheet small{font-size:14px;opacity:.75}
+@media(max-width:760px){.sheet a{grid-template-columns:1fr;padding-inline:8px}.sheet small{overflow-wrap:anywhere}}
+</style>
+<section id="reading" class="band"><div class="in">
+  <header><h2>Reading on the web</h2><p>Docs to keep open, tutorials to build along with, and places to practise.</p></header>
+  <div class="sheet" id="rl"></div>
+</div></section>
+
+<style>
+#repos{background:var(--sun);color:var(--fg)}
+.disks{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,232px),1fr));gap:24px}
+.disk{display:flex;flex-direction:column;height:100%;min-height:236px;padding:0 17px;text-decoration:none;color:#17161c;background:linear-gradient(135deg,rgba(255,255,255,.2),transparent 45%),var(--c);border-radius:6px;clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,0 100%);transition:transform .18s}
+.disk:hover{transform:translateY(-6px)}
+.disk::before{content:"";flex:none;width:58%;height:64px;margin:0 auto 16px;border-radius:0 0 4px 4px;background:linear-gradient(90deg,transparent 64%,#2a2932 64% 82%,transparent 82%) 0 9px/100% 44px no-repeat,linear-gradient(90deg,#e9ebf0,#b4b9c4)}
+.disk div{flex:1;background:linear-gradient(#cfd8ea,#cfd8ea) 13px calc(100% - 38px)/calc(100% - 26px) 1px no-repeat,linear-gradient(#cfd8ea,#cfd8ea) 13px calc(100% - 14px)/calc(100% - 26px) 1px no-repeat,#fffdf5;border-radius:4px 4px 0 0;padding:11px 13px 14px;font-weight:800;line-height:1.2;overflow-wrap:anywhere}
+.disk small{display:block;font-weight:500;font-size:14px;line-height:1.35;margin-top:7px;color:#3d3b46;overflow-wrap:normal}
+</style>
+<section id="repos" class="band"><div class="in">
+  <header><h2>Repos and tools</h2><p>Code to clone, read and take apart.</p></header>
+  <ul class="disks" id="dl"></ul>
+</div></section>
+<p id="none" class="in band" hidden>Nothing matches that. Try a shorter word, such as “java” or “git”.</p>
+</main>
+
+<style>
+footer{background:var(--deep)}
+footer .in{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center;padding-block:34px}
+footer p{margin-right:auto;max-width:52ch}
+footer a{display:inline-flex;min-height:44px;align-items:center;text-underline-offset:4px}
+</style>
+<footer><div class="in">
+  <p>Kept by Aditya Ranjan. A green “Free” tab means the authors offer the book free themselves.</p>
+  <a href="https://aditya577.github.io/Aditya_Ranjan_Resume.pdf">Résumé</a>
+  <a href="https://github.com/aditya577/learning-resources/issues">Suggest a resource</a>
+</div></footer>
+
+<style>
+dialog{border:0;padding:0;margin:auto;background:none;color:#fff;width:min(860px,100vw - 32px);max-height:100dvh;overflow:visible}
+dialog::backdrop{background:light-dark(rgba(18,30,92,.985),rgba(6,11,34,.985))}
+.open{display:grid;grid-template-columns:270px minmax(0,1fr);gap:28px 56px;align-items:center;padding-block:16px;max-height:calc(100dvh - 90px);overflow:auto;padding-inline:14px}
+.cover{perspective:1100px}
+.cover div{height:370px;padding:26px 22px;display:flex;flex-direction:column;justify-content:space-between;border-radius:2px 5px 5px 2px;background:linear-gradient(90deg,rgba(0,0,0,.28),transparent 5%,rgba(255,255,255,.18) 7%,transparent 10%),linear-gradient(transparent 62%,var(--b) 62% 64%,transparent 64%),var(--c);color:var(--t);transform:rotateY(-20deg);box-shadow:3px 1px 0 #f4ecd9,6px 2px 0 #cfc4aa,9px 3px 0 #f4ecd9,12px 4px 0 #cfc4aa,30px 26px 40px rgba(0,0,0,.4);animation:out .5s cubic-bezier(.2,.8,.3,1)}
+.cover b{font-size:30px;line-height:1.04;font-weight:inherit;overflow-wrap:break-word}.cover span{font-size:17px;line-height:1.2}
+@keyframes out{from{transform:translateX(-70px) rotateY(-88deg)}}
+.open h2{font-size:clamp(27px,4vw,38px)}
+.open p{margin-top:12px}
+.go{display:inline-flex;align-items:center;min-height:50px;margin-top:24px;padding:0 22px;border-radius:4px;background:#ffcb2e;color:#17161c;font-weight:700;text-decoration:none}
+.go:hover{background:#ffdb6b}
+.ctl{display:flex;gap:10px;justify-content:flex-end;padding:8px 14px}
+.ctl button{min-height:44px;padding:0 16px;border:2px solid rgba(255,255,255,.55);border-radius:4px;background:none;cursor:pointer;font-weight:700;font-size:16px}
+.ctl button:hover{background:rgba(255,255,255,.16)}
+@media(max-width:680px){.open{grid-template-columns:1fr;gap:26px}.cover div{width:190px;height:255px;padding:18px 16px}.cover b{font-size:22px}}
+</style>
+<dialog id="dlg" aria-labelledby="dt">
+  <div class="ctl"><button id="prev">Previous</button><button id="next">Next</button><button id="shut">Close</button></div>
+  <div class="open"><div class="cover" aria-hidden="true"><div id="dc"><b></b><span></span></div></div>
+  <div><h2 id="dt"></h2><p id="da"></p><p id="dn"></p><a class="go" id="dg"></a></div></div>
+</dialog>
+
+<script>
+/* ------------------------------------------------------------------
+   YOUR RESOURCES. Add, edit or remove lines here; the page redraws itself.
+   Books:   [title, author, note, url, colour, free?, short spine title?]
+   Others:  [title, note, url]
+   ------------------------------------------------------------------ */
+const BOOKS = {
+  "Computing systems": [
+    ["A Philosophy of Software Design", "John Ousterhout", "How to fight complexity: deep modules, information hiding and comments that earn their place.", "https://web.stanford.edu/~ouster/cgi-bin/book.php", "yellow"],
+    ["Introduction to Computing Systems", "Yale Patt and Sanjay Patel", "Builds a computer from bits and gates upwards, then programs it in C.", "https://highered.mheducation.com/sites/1260150534/information_center_view0", "red"],
+    ["Computer Systems: A Programmer’s Perspective", "Randal Bryant and David O’Hallaron", "What really happens when a program runs: machine code, caches, linking, virtual memory and concurrency.", "https://csapp.cs.cmu.edu/", "cream", 0, "Computer Systems"]
+  ],
+  "Operating systems": [
+    ["The Evolution of Operating Systems", "Per Brinch Hansen", "A paper that walks through the classic systems, from 1950s batch processing to 1990s distributed systems.", "https://rd.springer.com/chapter/10.1007/978-1-4757-3510-9_1", "white"],
+    ["xv6: a simple, Unix-like teaching operating system", "Russ Cox, Frans Kaashoek and Robert Morris", "The companion to MIT’s small teaching kernel. Read it beside the source.", "https://pdos.csail.mit.edu/6.828/2023/xv6/book-riscv-rev3.pdf", "sky", 1, "xv6"],
+    ["Operating Systems: Three Easy Pieces", "Remzi and Andrea Arpaci-Dusseau", "Virtualization, concurrency and persistence, explained as a conversation. Code and projects are in the repos below.", "https://pages.cs.wisc.edu/~remzi/OSTEP/", "orange", 1, "Three Easy Pieces"],
+    ["Operating System Concepts", "Abraham Silberschatz, Peter Galvin and Greg Gagne", "The broad university reference, known as the dinosaur book.", "https://os-book.com/", "green"]
+  ],
+  "C and Java": [
+    ["The C Programming Language", "Brian Kernighan and Dennis Ritchie", "The short, exact book on C by the people behind it.", "https://www.cs.princeton.edu/~bwk/cbook.html", "white"],
+    ["Let Us C", "Yashavant Kanetkar", "A gentle first course in C with plenty of exercises.", "https://search.worldcat.org/title/Let-Us-C-Fifteenth-Edition/oclc/1033543298", "pink"],
+    ["Modern Compiler Implementation in C", "Andrew W. Appel", "Write a complete compiler, phase by phase, for the Tiger language.", "https://www.cs.princeton.edu/~appel/modern/c/", "black", 0, "Modern Compiler Implementation"],
+    ["Head First Java", "Kathy Sierra, Bert Bates and Trisha Gee", "Java and object-oriented thinking through puzzles and pictures.", "https://www.oreilly.com/library/view/head-first-java/9781492091646", "yellow"]
+  ],
+  "Physics and extra": [
+    ["Six Easy Pieces", "Richard P. Feynman", "Six introductory lectures: atoms, energy, gravitation and quantum behaviour among them.", "https://www.hachettebookgroup.com/titles/richard-p-feynman/six-easy-pieces/9780465025275/", "sky"],
+    ["Surrounded by Idiots", "Thomas Erikson", "Four behaviour types, and how to talk to each of them.", "https://www.penguin.co.uk/books/1116834/surrounded-by-idiots/9781785042188.html", "red"],
+    ["Surely You’re Joking, Mr. Feynman!", "Richard P. Feynman", "Safe-cracking, bongos and curiosity. Stories from a physicist’s life.", "https://wwnorton.co.uk/books/9780393355680-surely-you-re-joking-mr-feynman-7540569d-fdd7-40bb-a394-15cc1d9ceb23", "cream", 0, "Surely You’re Joking, Mr. Feynman!"],
+    ["The Feynman Lectures on Physics", "Feynman, Leighton and Sands", "The whole Caltech course, free to read online.", "https://www.feynmanlectures.caltech.edu/", "brick", 1, "Feynman Lectures"]
+  ],
+  "System design": [
+    ["System Design Interview", "Alex Xu", "A framework for open-ended design questions, with worked examples.", "https://bytebytego.com/", "white"],
+    ["Web Scalability for Startup Engineers", "Artur Ejsmont", "Caching, queues, data layers and search, for a small team that is growing.", "https://openlibrary.org/works/OL20013673W", "orange", 0, "Web Scalability"],
+    ["Specifying Systems", "Leslie Lamport", "The TLA+ book. Learn to describe a system precisely before building it.", "https://lamport.azurewebsites.net/tla/book-02-08-08.pdf", "sky", 1],
+    ["Database Internals", "Alex Petrov", "B-trees and storage engines first, then how distributed databases agree.", "https://www.databass.dev/", "pink"],
+    ["Microservices Patterns", "Chris Richardson", "Sagas, CQRS and the other patterns, with their drawbacks, in Java.", "https://microservices.io/book", "black"],
+    ["Domain-Driven Design", "Eric Evans", "Model the business first. The origin of bounded contexts and ubiquitous language.", "https://www.domainlanguage.com/ddd/", "cream"],
+    ["Building Microservices", "Sam Newman", "Where to split a system, and what it costs to run once you have.", "https://samnewman.io/books/building_microservices_2nd_edition/", "green"],
+    ["Distributed Systems", "Maarten van Steen and Andrew S. Tanenbaum", "The core textbook. The authors’ site gives you a free personal copy of the current edition.", "https://www.distributed-systems.net/index.php/books/ds4/", "yellow", 1],
+    ["Designing Data-Intensive Applications", "Martin Kleppmann", "Replication, partitioning, transactions and streams, and how to choose between them.", "https://dataintensive.net/", "red"]
+  ]
+};
+const VIDEOS = [
+  ["CS50: Introduction to Computer Science", "Harvard’s first course", "https://www.youtube.com/watch?v=gmuTjeQUbTM&t=10558s"],
+  ["Data Structures and Algorithms", "Full video", "https://youtu.be/xwI5OBEnsZU?t=7229"],
+  ["System Design playlists", "Hayk Simonyan", "https://www.youtube.com/@hayk.simonyan/playlists"],
+  ["Databases In-Depth", "Complete course", "https://www.youtube.com/watch?v=pPqazMTzNOM"],
+  ["Computer Networking Fundamentals", "Course", "https://www.youtube.com/watch?v=fQbBPa0ADvs"],
+  ["Complete Java Development", "Spring Boot, microservices, Spring AI", "https://www.youtube.com/watch?v=q6z_UCBM5Ek"],
+  ["Learn JavaScript", "Full course for beginners", "https://www.youtube.com/watch?v=PkZNo7MFNFg&t=1784s"],
+  ["Bad Website Club", "Channel for learning web development", "https://www.youtube.com/@BadWebsiteClub"]
+];
+const READING = {
+  "Docs and references": [
+    ["Learn Java", "The official tutorials from Oracle", "https://dev.java/learn/"],
+    ["Java Almanac", "What changed in every Java version", "https://javaalmanac.io/"],
+    ["Spring: the IoC container", "Beans and dependency injection", "https://docs.spring.io/spring-framework/reference/core/beans.html"],
+    ["Spring: task execution and scheduling", "Executors, schedulers and async", "https://docs.spring.io/spring-framework/reference/integration/scheduling.html"],
+    ["Apache Kafka introduction", "Events, topics and partitions", "https://kafka.apache.org/42/getting-started/introduction/"],
+    ["Idempotent REST APIs", "Which methods are safe to retry", "https://restfulapi.net/idempotent-rest-apis/"],
+    ["OSDev Wiki", "Writing your own operating system", "https://wiki.osdev.org/Expanded_Main_Page"],
+    ["CS50 manual pages", "C man pages in plain language", "https://manual.cs50.io/"]
+  ],
+  "Design patterns and system design": [
+    ["Refactoring Guru", "Patterns and refactoring, illustrated", "https://refactoring.guru/"],
+    ["Design patterns in code", "Examples of each pattern by language", "https://refactoring.guru/design-patterns/examples"],
+    ["System design crash course", "Arslan Ahmad", "https://designgurus.substack.com/p/free-system-design-crash-course"]
+  ],
+  "Build along": [
+    ["Calendly clone", "With Google Calendar integration", "https://www.freecodecamp.org/news/build-and-deploy-a-calendly-clone-with-google-calendar-integration/"],
+    ["Ticketing application", "Next.js, Tailwind CSS and MongoDB", "https://www.freecodecamp.org/news/use-next-js-tailwind-css-and-mongodb-to-build-a-ticketing-application/"],
+    ["Local LLMs in Docker on Azure", "Host your own models", "https://www.freecodecamp.org/news/host-llms-locally-in-docker-on-azure/"],
+    ["Real-time AI gym coach", "Using Vision Agents", "https://www.freecodecamp.org/news/how-to-build-a-real-time-ai-gym-coach-with-vision-agents/"],
+    ["Advanced AI agents", "Step-by-step guide", "https://www.freecodecamp.org/news/how-to-build-advanced-ai-agents/"]
+  ],
+  "Practice and habits": [
+    ["GitByBit", "Learn Git by using it", "https://gitbybit.com/"],
+    ["LearnPython.org", "Interactive Python in the browser", "https://www.learnpython.org/"],
+    ["How to friction-max your learning", "Podcast with Jessica Rose", "https://www.freecodecamp.org/news/how-to-friction-max-your-learning-with-software-engineer-jessica-rose-podcast-216/"]
+  ]
+};
+const REPOS = [
+  ["ostep-code", "Code from Three Easy Pieces", "https://github.com/remzi-arpacidusseau/ostep-code/tree/master"],
+  ["ostep-projects", "Operating systems assignments", "https://github.com/remzi-arpacidusseau/ostep-projects"],
+  ["cs249r_book", "Harvard’s Machine Learning Systems book", "https://github.com/harvard-edge/cs249r_book"],
+  ["learn-ai-engineering", "A path into AI engineering", "https://github.com/ashishps1/learn-ai-engineering"],
+  ["airllm", "Run large models on small GPUs", "https://github.com/lyogavin/airllm"],
+  ["MiroFish", "Prediction through swarms of agents", "https://github.com/666ghj/MiroFish"],
+  ["MK-Design-Pattern", "Design patterns", "https://github.com/ksatria/MK-Design-Pattern"],
+  ["Polsia", "A service that runs company tasks with AI", "https://polsia.com/"]
+];
+
+/* ---- Drawing. You should not need to change anything below. ---- */
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
+const COL = {yellow:["#ffcb2e","#17161c","#d8432e"],red:["#d9402b","#fff","#ffcb2e"],cream:["#f7e9cd","#17161c","#2746c7"],white:["#fbfbf8","#17161c","#d9402b"],sky:["#94d3f2","#17161c","#17161c"],orange:["#ff8b3d","#17161c","#fff"],green:["#19704a","#fff","#f7e9cd"],pink:["#ff9fb8","#17161c","#a5204a"],black:["#17161c","#fff","#ff9fb8"],brick:["#8f2231","#fff","#ffcb2e"]};
+const skin = c => { const [a,b,d] = COL[c] || COL.cream; return `--c:${a};--t:${b};--b:${d}`; };
+const W = [88,97,92,99,90,96,86,98,94], X = [5,0,7,1,3,2,9,0,4], H = [36,44,40,52,46,50,42,54,58];
+const books = [], all = [];
+const find = (...a) => esc(a.join(" ").toLowerCase());
+const duck = `<button class="duck" id="duck"><svg viewBox="0 0 100 92" aria-hidden="true"><path d="M8 50c-3-9 3-13 9-8 7 6 15 7 23 5 0 0-6-5-6-16C34 15 45 5 59 5s25 10 25 25c0 8-4 14-8 17 9 5 13 12 13 20 0 16-14 23-37 23C24 90 10 76 8 50z" fill="#ffd23f"/><path d="M20 66c8 16 20 22 40 22 15 0 25-5 28-15 3 13-10 19-35 19-20 0-31-9-33-26z" fill="#e5a417"/><path d="M36 57c12-4 25-1 29 9-9 9-26 8-29-9z" fill="#f3b725"/><path d="M80 24c8-2 16 0 18 4-3 6-11 9-19 7z" fill="#f2662b"/><path d="M80 30c7 1 13 0 18-2-3 6-11 9-19 7z" fill="#c9481a"/><circle cx="66" cy="23" r="5" fill="#17161c"/><circle cx="68" cy="21" r="1.7" fill="#fff"/><path d="M44 17c3-6 9-8 14-7-6 2-10 5-11 10z" fill="#fff" opacity=".7"/></svg><span>Pick for me</span></button>`;
+const mug = `<svg class="mug" viewBox="0 0 100 74" aria-hidden="true"><path d="M70 22h9c10 0 15 7 15 16s-6 17-16 17h-9v-9h8c5 0 8-3 8-8s-3-8-7-8h-8z" fill="#d8dcea"/><path d="M10 10h62v50c0 8-5 14-13 14H23c-8 0-13-6-13-14z" fill="#fff"/><path d="M54 10h18v50c0 8-5 14-13 14H46c6 0 8-6 8-14z" fill="#d8dcea"/><ellipse cx="41" cy="10" rx="31" ry="7" fill="#fff"/><ellipse cx="41" cy="11" rx="26" ry="5" fill="#5b3420"/><path d="M29 34l-9 8 9 8M42 34l9 8-9 8" fill="none" stroke="#2746c7" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+
+let html = "", p = 0;
+for (const [name, list] of Object.entries(BOOKS)) {
+  html += `<section class="pile${list.length > 6 ? " tall" : ""}">${p === 0 ? duck : p === 2 ? mug : ""}<ul>` + list.map((b, i) => {
+    const [title, author, note, url, colour, free, short] = b, n = books.length, t = short || title, k = (i + p * 2) % 9, face = t.length > 24 ? 0 : n % 3;
+    const item = {title, author, note, url, colour, free, font: "f" + face, go: free ? "Read it free" : "See the book"};
+    books.push(item); all.push(item);
+    const last = author.split(" ").pop();
+    const h = i === list.length - 1 ? 58 : t.length > 21 ? Math.max(48, H[k]) : H[k];
+    return `<li data-q="${find(title, author, note, name === "C and Java" ? "" : name)}"><button class="bk ${item.font}" data-n="${n}" aria-label="${esc(title)} by ${esc(author)}" style="${skin(colour)};--w:${W[k]}%;--x:${Math.min(X[k], 100 - W[k])}%;--h:${h}px;--s:${[20, 15, 16][face]}px"><span>${esc(t)}</span>${t.length < 13 && !free ? `<small>${esc(last)}</small>` : ""}${free ? "<i>Free</i>" : ""}</button></li>`;
+  }).join("") + `</ul><div class="plank">${esc(name)}</div></section>`;
+  p++;
+}
+document.querySelector(".shelf").insertAdjacentHTML("beforeend", html);
+
+const add = (r, colour, go) => all.push({title: r[0], author: "", note: r[1], url: r[2], colour, font: "f2", go});
+const TC = ["#2746c7","#d9402b","#ff8b3d","#19704a"], DC = ["#2746c7","#d9402b","#5aa9d6","#19704a","#ff7f9f","#34323c"];
+$("vl").innerHTML = VIDEOS.map((v, i) => { add(v, "black", "Watch it"); return `<li data-q="${find(v[0], v[1], "video")}"><a class="tape" href="${esc(v[2])}" style="--c:${TC[i % 4]}"><div>${esc(v[0])}<small>${esc(v[1])}</small></div><svg viewBox="0 0 200 50" aria-hidden="true"><rect width="200" height="50" rx="5" fill="#0b0a0e"/><circle cx="42" cy="25" r="${23 - i % 4 * 2}" fill="#4a3329"/><circle cx="158" cy="25" r="${15 + i % 4 * 2}" fill="#4a3329"/><g fill="none" stroke="#f1eee6" stroke-width="6"><circle cx="42" cy="25" r="9" stroke-dasharray="5 4.4"/><circle cx="158" cy="25" r="9" stroke-dasharray="5 4.4"/></g></svg></a></li>`; }).join("");
+$("rl").innerHTML = Object.entries(READING).map(([g, l]) => `<div><h3>${esc(g)}</h3><ul>` + l.map(r => { add(r, "cream", "Open it"); return `<li data-q="${find(r[0], r[1], r[2], g)}"><a href="${esc(r[2])}"><b>${esc(r[0])}</b><span>${esc(r[1])}</span><small>${esc(new URL(r[2]).hostname.replace("www.", ""))}</small></a></li>`; }).join("") + "</ul></div>").join("");
+$("dl").innerHTML = REPOS.map((r, i) => { add(r, "sky", "Open it"); return `<li data-q="${find(r[0], r[1], r[2], "repo")}"><a class="disk" href="${esc(r[2])}" style="--c:${DC[i % 6]}"><div>${esc(r[0])}<small>${esc(r[1])}</small></div></a></li>`; }).join("");
+
+const items = [...document.querySelectorAll("[data-q]")];
+const search = () => {
+  const words = $("q").value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  let n = 0;
+  for (const el of items) { const ok = words.every(w => el.dataset.q.includes(w)); el.hidden = !ok; n += ok; }
+  for (const box of document.querySelectorAll(".pile,.sheet>div,.band[id]:not(#none)")) box.hidden = !box.querySelector("[data-q]:not([hidden])");
+  $("none").hidden = n > 0;
+  $("count").textContent = words.length ? `${n} of ${items.length} match` : `${items.length} things to learn from`;
+};
+$("q").addEventListener("input", search); search();
+
+let list = books, at = 0;
+const show = i => {
+  at = (i + list.length) % list.length;
+  const b = list[at], c = $("dc");
+  c.style.cssText = skin(b.colour); c.className = b.font;
+  c.children[0].textContent = b.title; c.children[1].textContent = b.author;
+  $("dt").textContent = b.title; $("da").textContent = b.author; $("da").hidden = !b.author; $("dn").textContent = b.note;
+  $("dg").textContent = b.go; $("dg").href = b.url;
+  c.style.animation = "none"; c.offsetWidth; c.style.animation = "";
+  if (!$("dlg").open) $("dlg").showModal();
+};
+document.querySelector(".shelf").addEventListener("click", e => {
+  if (e.target.closest("#duck")) { list = all; let r; do r = Math.floor(Math.random() * all.length); while (r === at); return show(r); }
+  const b = e.target.closest(".bk"); if (b) { list = books; show(+b.dataset.n); }
+});
+$("prev").onclick = () => show(at - 1);
+$("next").onclick = () => show(at + 1);
+$("shut").onclick = () => $("dlg").close();
+$("dlg").addEventListener("click", e => { if (e.target === $("dlg")) $("dlg").close(); });
+$("dlg").addEventListener("keydown", e => { if (e.key === "ArrowLeft") show(at - 1); if (e.key === "ArrowRight") show(at + 1); });
+}
+</script>
+</body>
+</html>
